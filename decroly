@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="slides-format" content="viewport">
+    <title>Ovide Decroly – Pédagogue de l'Éducation Nouvelle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @theme {
+            --color-bg: #0e1a1f;
+            --color-bg-deep: #070f13;
+            --color-surface: #152229;
+            --color-text: #e8f4f8;
+            --color-text-secondary: #a8cfd8;
+            --color-text-muted: #5e9aaa;
+            --color-accent-1: #3ab8d8;
+            --color-accent-2: #8de8f8;
+            --color-accent-3: #f8c844;
+            --color-glass-bg: rgba(255,255,255,0.05);
+            --color-glass-border: rgba(255,255,255,0.08);
+            --color-vignette: rgba(0,0,0,0.45);
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+    </style>
+    <style>
+        :root { --color-bg: #0e1a1f; --color-text: #e8f4f8; --glow-color-rgb: 58,184,216; }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { background: var(--color-bg); margin: 0; }
+        body { font-family: 'DM Sans', sans-serif; color: var(--color-text); overflow: hidden; height: 100vh; width: 100vw; }
+        .deck { width: 100vw; height: 100vh; position: relative; }
+        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--color-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transform: scale(0.95); transition: opacity 0.7s ease, transform 0.7s ease; pointer-events: none; overflow: hidden; }
+        .slide.active { opacity: 1; transform: scale(1); pointer-events: all; }
+        .slide > .content { position: relative; z-index: 2; width: 100%; max-width: 1100px; padding: clamp(1.5rem, 4vw, 4rem); }
+        .nav-controls { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; z-index: 100; background: var(--color-glass-bg); backdrop-filter: blur(10px); padding: 10px 24px; border-radius: 40px; border: 1px solid var(--color-glass-border); }
+        .nav-btn { width: 40px; height: 40px; border: none; background: var(--color-glass-bg); color: var(--color-accent-1); border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.3s; }
+        .nav-btn:hover { background: var(--color-glass-border); }
+        .slide-dots { display: flex; gap: 8px; }
+        .slide-dots .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-glass-border); cursor: pointer; transition: background 0.3s, transform 0.3s; }
+        .slide-dots .dot.active { background: var(--color-accent-1); transform: scale(1.3); }
+        .slide-counter { font-size: 0.8rem; color: var(--color-text-muted); min-width: 40px; text-align: center; }
+        .reveal { opacity: 0; transform: translateY(20px); }
+        .text-glow { text-shadow: 0 0 20px rgba(58,184,216,0.5), 0 0 40px rgba(58,184,216,0.2); }
+        @keyframes float-slow { 0%{transform:translate(0,0) scale(1)}25%{transform:translate(60px,-50px) scale(1.12)}50%{transform:translate(-40px,40px) scale(0.9)}75%{transform:translate(50px,20px) scale(1.08)}100%{transform:translate(0,0) scale(1)} }
+        @keyframes float-drift { 0%{transform:translate(0,0) scale(1) rotate(0deg)}33%{transform:translate(-50px,-60px) scale(1.15) rotate(3deg)}66%{transform:translate(40px,30px) scale(0.88) rotate(-2deg)}100%{transform:translate(0,0) scale(1) rotate(0deg)} }
+        @keyframes float { 0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)} }
+        .gradient-mesh { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+        .blob { position: absolute; border-radius: 50%; filter: blur(80px); animation: float-slow 10s ease-in-out infinite; }
+        .blob:nth-child(2) { animation: float-drift 14s ease-in-out infinite; }
+        .blob:nth-child(3) { animation: float-slow 18s ease-in-out infinite reverse; }
+        .slide::before { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); background-repeat:repeat; background-size:256px 256px; opacity:0.03; mix-blend-mode:overlay; }
+        .slide::after { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background:radial-gradient(ellipse at center, transparent 50%, var(--color-vignette) 100%); }
+        @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:0.01ms!important; transition-duration:0.2s!important; } }
+    </style>
+</head>
+<body>
+<div class="mouse-spotlight" style="position:fixed;inset:0;z-index:99;pointer-events:none;"></div>
+<div class="deck">
+
+    <!-- SLIDE 1: TITRE -->
+    <div class="slide active" data-slide="1">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:500px;height:500px;top:-100px;right:-100px;background:var(--color-accent-1);opacity:0.15;"></div>
+            <div class="blob" style="width:300px;height:300px;bottom:-80px;left:-60px;background:var(--color-accent-2);opacity:0.12;"></div>
+            <div class="blob" style="width:200px;height:200px;top:40%;left:15%;background:var(--color-accent-3);opacity:0.10;"></div>
+        </div>
+        <canvas class="particle-canvas" style="position:absolute;inset:0;z-index:1;width:100%;height:100%;"></canvas>
+        <div class="content text-center">
+            <div style="font-size:100px;margin-bottom:1.2rem;animation:float 3s ease-in-out infinite;" class="reveal">🧠</div>
+            <h1 class="reveal" style="font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:900;background:linear-gradient(135deg,#3ab8d8,#8de8f8,#f8c844);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1rem;line-height:1.1;">Ovide Decroly</h1>
+            <p class="reveal" style="font-size:clamp(0.9rem,1.5vw,1.3rem);letter-spacing:6px;text-transform:uppercase;color:var(--color-text-muted);font-weight:300;">Pédagogue belge · 1871 – 1932</p>
+            <p class="reveal" style="margin-top:1.5rem;font-size:1.1rem;color:var(--color-text-secondary);max-width:600px;margin-left:auto;margin-right:auto;">"Partir de la vie pour préparer à la vie."</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: BIOGRAPHIE -->
+    <div class="slide" data-slide="2">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:350px;height:350px;top:-80px;right:-80px;background:var(--color-accent-1);opacity:0.08;"></div>
+            <div class="blob" style="width:250px;height:250px;bottom:-60px;left:-40px;background:var(--color-accent-3);opacity:0.07;"></div>
+        </div>
+        <div class="content">
+            <p class="reveal" style="text-transform:uppercase;letter-spacing:4px;font-size:0.8rem;color:var(--color-text-muted);margin-bottom:0.5rem;">Biographie</p>
+            <h2 class="reveal" style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--color-accent-2);margin-bottom:2rem;">Du médecin au pédagogue</h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+                <div class="reveal" style="background:var(--color-glass-bg);backdrop-filter:blur(12px);border:1px solid var(--color-glass-border);border-radius:1rem;padding:1.5rem;border-left:4px solid var(--color-accent-1);">
+                    <div style="font-size:1.8rem;margin-bottom:0.5rem;">🔬</div>
+                    <h3 style="color:var(--color-accent-1);font-weight:700;margin-bottom:0.5rem;">Formation médicale</h3>
+                    <p style="color:var(--color-text-secondary);font-size:0.95rem;line-height:1.6;">Né à Renaix (Belgique) en 1871. Médecin spécialisé en neuropsychiatrie, il observe d'abord des enfants déficients pour mieux comprendre le développement de l'enfant ordinaire.</p>
+                </div>
+                <div class="reveal" style="background:var(--color-glass-bg);backdrop-filter:blur(12px);border:1px solid var(--color-glass-border);border-radius:1rem;padding:1.5rem;border-left:4px solid var(--color-accent-3);">
+                    <div style="font-size:1.8rem;margin-bottom:0.5rem;">🏫</div>
+                    <h3 style="color:var(--color-accent-3);font-weight:700;margin-bottom:0.5rem;">École de l'Ermitage (1907)</h3>
+                    <p style="color:var(--color-text-secondary);font-size:0.95rem;line-height:1.6;">Fonde son école expérimentale à Ixelles (Bruxelles). Sa devise : <em>"École pour la vie par la vie"</em>. Il y expérimente toutes ses méthodes pendant 25 ans.</p>
+                </div>
+                <div class="reveal" style="background:var(--color-glass-bg);backdrop-filter:blur(12px);border:1px solid var(--color-glass-border);border-radius:1rem;padding:1.5rem;border-left:4px solid var(--color-accent-2);">
+                    <div style="font-size:1.8rem;margin-bottom:0.5rem;">🌍</div>
+                    <h3 style="color:var(--color-accent-2);font-weight:700;margin-bottom:0.5rem;">Rayonnement international</h3>
+                    <p style="color:var(--color-text-secondary);font-size:0.95rem;line-height:1.6;">Membre de la Ligue internationale pour l'Éducation Nouvelle aux côtés de Dewey, Montessori, Ferrière. Ses méthodes sont adoptées en France, Espagne, Amérique latine.</p>
+                </div>
+                <div class="reveal" style="background:var(--color-glass-bg);backdrop-filter:blur(12px);border:1px solid var(--color-glass-border);border-radius:1rem;padding:1.5rem;border-left:4px solid var(--color-accent-1);">
+                    <div style="font-size:1.8rem;margin-bottom:0.5rem;">📚</div>
+                    <h3 style="color:var(--color-accent-1);font-weight:700;margin-bottom:0.5rem;">Œuvre écrite</h3>
+                    <p style="color:var(--color-text-secondary);font-size:0.95rem;line-height:1.6;">Décédé en 1932, il laisse des travaux fondamentaux sur la psychologie de l'enfant et l'éducation. La Fondation Decroly perpétue son héritage à Bruxelles.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: PRINCIPES FONDAMENTAUX -->
+    <div class="slide" data-slide="3">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:400px;height:400px;top:-100px;left:-80px;background:var(--color-accent-1);opacity:0.09;"></div>
+            <div class="blob" style="width:280px;height:280px;bottom:-60px;right:-40px;background:var(--color-accent-2);opacity:0.07;"></div>
+        </div>
+        <div class="content">
+            <p class="reveal" style="text-transform:uppercase;letter-spacing:4px;font-size:0.8rem;color:var(--color-text-muted);margin-bottom:0.5rem;">Fondements théoriques</p>
+            <h2 class="reveal" style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--color-accent-2);margin-bottom:2rem;">Deux principes révolutionnaires</h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;">
+                <div class="reveal" style="background:var(--color-glass-bg);border:1px solid var(--color-glass-border);border-radius:1.2rem;padding:2rem;backdrop-filter:blur(10px);">
+                    <div style="font-size:3rem;margin-bottom:1rem;">🔭</div>
+                    <h3 style="color:var(--color-accent-1);font-weight:700;font-size:1.2rem;margin-bottom:1rem;">La Globalisation</h3>
+                    <p style="color:var(--color-text-secondary);font-size:0.95rem;line-height:1.7;">L'enfant perçoit le monde comme un tout avant d'en analyser les parties. L'apprentissage doit donc partir du global vers le particulier — et non l'inverse. C'est de ce principe que naît la célèbre <strong style="color:var(--color-accent-2);">méthode globale de lecture</strong>.</p>
+                </div>
+                <div class="reveal" style="background:var(--color-glass-bg);border:1px solid var(--color-glass-border);border-radius:1.2rem;padding:2rem;backdrop-filter:blur(10px);">
+                    <div style="font-size:3rem;margin-bottom:1rem;">💡</div>
+                    <h3 style="color:var(--color-accent-3);font-weight:700;font-size:1.2rem;margin-bottom:1rem;">Les Centres d'intérêt</h3>
+                    <p style="color:var(--color-text-secondary);font-size:0.95rem;line-height:1.7;">L'intérêt de l'enfant est le moteur de son apprentissage. Decroly identifie <strong style="color:var(--color-accent-3);">4 besoins fondamentaux</strong> qui structurent tout l'enseignement : se nourrir, se protéger, se défendre, travailler et se récréer.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: LES 4 BESOINS / CENTRES D'INTÉRÊT -->
+    <div class="slide" data-slide="4">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:380px;height:380px;top:-90px;right:-70px;background:var(--color-accent-2);opacity:0.09;"></div>
+            <div class="blob" style="width:260px;height:260px;bottom:-50px;left:-50px;background:var(--color-accent-1);opacity:0.07;"></div>
+        </div>
+        <div class="content">
+            <p class="reveal" style="text-transform:uppercase;letter-spacing:4px;font-size:0.8rem;color:var(--color-text-muted);margin-bottom:0.5rem;">Centres d'intérêt</p>
+            <h2 class="reveal" style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--color-accent-2);margin-bottom:2rem;">Les 4 besoins fondamentaux de l'enfant</h2>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;">
+                <div class="reveal" style="background:var(--color-glass-bg);border:1px solid var(--color-glass-border);border-radius:1rem;padding:1.4rem;text-align:center;backdrop-filter:blur(10px);">
+                    <div style="font-size:2.5rem;margin-bottom:0.8rem;">🍎</div>
+                    <h3 style="color:var(--color-accent-1);font-weight:700;font-size:0.95rem;margin-bottom:0.5rem;">Se nourrir</h3>
+                    <p style="color:var(--color-text-secondary);font-size:0.82rem;line-height:1.5;">Alimentation, santé, respiration, hygiène corporelle. Base vitale de l'existence.</p>
+                </div>
+                <div class="reveal" style="background:var(--color-glass-bg);border:1px solid var(--color-glass-border);border-radius:1rem;padding:1.4rem;text-align:center;backdrop-filter:blur(10px);">
+                    <div style="font-size:2.5rem;margin-bottom:0.8rem;">🏠</div>
+                    <h3 style="color:var(--color-accent-3);font-weight:700;font-size:0.95rem;margin-bottom:0.5rem;">Se protéger</h3>
+                    <p style="color:var(--color-text-secondary);font-size:0.82rem;line-height:1.5;">Lutter contre les intempéries, construire un abri, comprendre le climat et l'habitat.</p>
+                </div>
+                <div class="reveal" style="background:var(--color-glass-bg);border:1px solid var(--color-glass-border);border-radius:1rem;padding:1.4rem;text-align:center;backdrop-filter:blur(10px);">
+                    <div style="font-size:2.5rem;margin-bottom:0.8rem;">🛡️</div>
+                    <h3 style="color:var(--color-accent-2);font-weight:700;font-size:0.95rem;margin-bottom:0.5rem;">Se défendre</h3>
+                    <p style="color:var(--color-text-secondary);font-size:0.82rem;line-height:1.5;">Se protéger des dangers, des ennemis, des maladies. Sens de la prudence et solidarité.</p>
+                </div>
+                <div class="reveal" style="background:var(--color-glass-bg);border:1px solid var(--color-glass-border);border-radius:1rem;padding:1.4rem;text-align:center;backdrop-filter:blur(10px);">
+                    <div style="font-size:2.5rem;margin-bottom:0.8rem;">🎭</div>
+                    <h3 style="color:var(--color-accent-1);font-weight:700;font-size:0.95rem;margin-bottom:0.5rem;">Travailler & se récréer</h3>
+                    <p style="color:var(--color-text-secondary);font-size:0.82rem;line-height:1.5;">Agir socialement, coopérer, jouer. Dimension culturelle et créative de l'existence.</p>
+                </div>
+            </div>
+            <div class="reveal" style="margin-top:1.5rem;background:var(--color-glass-bg);border:1px solid var(--color-glass-border);border-radius:0.8rem;padding:1rem 1.5rem;border-left:4px solid var(--color-accent-1);">
+                <p style="color:var(--color-text-secondary);font-size:0.9rem;margin:0;">Chaque centre d'intérêt est travaillé sur toute une année scolaire dans toutes les disciplines, créant une cohérence transversale des apprentissages.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: LA MÉTHODE EN CLASSE -->
+    <div class="slide" data-slide="5">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:400px;height:400px;top:-100px;left:-80px;background:var(--color-accent-2);opacity:0.09;"></div>
+            <div class="blob" style="width:280px;height:280px;bottom:-60px;right:-40px;background:var(--color-accent-1);opacity:0.07;"></div>
+        </div>
+        <div class="content">
+            <p class="reveal" style="text-transform:uppercase;letter-spacing:4px;font-size:0.8rem;color:var(--color-text-muted);margin-bottom:0.5rem;">Pratique de classe</p>
+            <h2 class="reveal" style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--color-accent-2);margin-bottom:2rem;">Les 3 moments de la leçon Decroly</h2>
+            <div style="display:flex;flex-direction:column;gap:1.2rem;">
+                <div class="reveal" style="display:flex;align-items:flex-start;gap:1.5rem;background:var(--color-glass-bg);border:1px solid var(--color-glass-border);border-radius:0.8rem;padding:1.2rem 1.5rem;border-left:4px solid var(--color-accent-1);">
+                    <div style="background:var(--color-accent-1);color:#0e1a1f;font-weight:900;font-size:1.5rem;min-width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;">1</div>
+                    <div>
+                        <strong style="color:var(--color-accent-1);font-size:1.1rem;">Observation</strong>
+                        <p style="color:var(--color-text-secondary);font-size:0.9rem;margin:0.3rem 0 0;">L'enfant observe directement le réel : objets, plantes, animaux, phénomènes naturels. L'expérience sensorielle précède toujours la conceptualisation.</p>
+                    </div>
+                </div>
+                <div class="reveal" style="display:flex;align-items:flex-start;gap:1.5rem;background:var(--color-glass-bg);border:1px solid var(--color-glass-border);border-radius:0.8rem;padding:1.2rem 1.5rem;border-left:4px solid var(--color-accent-3);">
+                    <div style="background:var(--color-accent-3);color:#0e1a1f;font-weight:900;font-size:1.5rem;min-width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;">2</div>
+                    <div>
+                        <strong style="color:var(--color-accent-3);font-size:1.1rem;">Association</strong>
+                        <p style="color:var(--color-text-secondary);font-size:0.9rem;margin:0.3rem 0 0;">Les observations sont reliées entre elles : dans le temps (histoire, évolution), dans l'espace (géographie), par la causalité. La pensée devient relationnelle.</p>
+                    </div>
+                </div>
+                <div class="reveal" style="display:flex;align-items:flex-start;gap:1.5rem;background:var(--color-glass-bg);border:1px solid var(--color-glass-border);border-radius:0.8rem;padding:1.2rem 1.5rem;border-left:4px solid var(--color-accent-2);">
+                    <div style="background:var(--color-accent-2);color:#0e1a1f;font-weight:900;font-size:1.5rem;min-width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;">3</div>
+                    <div>
+                        <strong style="color:var(--color-accent-2);font-size:1.1rem;">Expression</strong>
+                        <p style="color:var(--color-text-secondary);font-size:0.9rem;margin:0.3rem 0 0;">L'enfant exprime ses apprentissages de manière concrète : dessin, modelage, jeux, lecture, écriture, calcul. Toutes les disciplines convergent vers l'expression.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: HÉRITAGE -->
+    <div class="slide" data-slide="6">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:450px;height:450px;top:-100px;right:-100px;background:var(--color-accent-1);opacity:0.14;"></div>
+            <div class="blob" style="width:300px;height:300px;bottom:-80px;left:-60px;background:var(--color-accent-2);opacity:0.10;"></div>
+            <div class="blob" style="width:200px;height:200px;top:35%;left:10%;background:var(--color-accent-3);opacity:0.09;"></div>
+        </div>
+        <canvas class="particle-canvas-ambient" style="position:absolute;inset:0;z-index:1;width:100%;height:100%;"></canvas>
+        <div class="content">
+            <p class="reveal" style="text-transform:uppercase;letter-spacing:4px;font-size:0.8rem;color:var(--color-text-muted);margin-bottom:0.5rem;">Comparaisons & héritage</p>
+            <h2 class="reveal" style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:700;color:var(--color-accent-2);margin-bottom:1.5rem;">Decroly parmi les grands pédagogues</h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+                <div class="reveal" style="background:var(--color-glass-bg);border:1px solid var(--color-glass-border);border-radius:1rem;padding:1.3rem;text-align:center;backdrop-filter:blur(10px);">
+                    <div style="font-size:2rem;margin-bottom:0.5rem;">🔄</div>
+                    <h3 style="color:var(--color-accent-1);font-weight:700;font-size:0.9rem;margin-bottom:0.4rem;">vs Montessori</h3>
+                    <p style="color:var(--color-text-secondary);font-size:0.8rem;line-height:1.4;">Montessori part du simple vers le complexe. Decroly part du global vers l'analytique. Deux approches complémentaires mais inverses.</p>
+                </div>
+                <div class="reveal" style="background:var(--color-glass-bg);border:1px solid var(--color-glass-border);border-radius:1rem;padding:1.3rem;text-align:center;backdrop-filter:blur(10px);">
+                    <div style="font-size:2rem;margin-bottom:0.5rem;">🤝</div>
+                    <h3 style="color:var(--color-accent-3);font-weight:700;font-size:0.9rem;margin-bottom:0.4rem;">Proche de Dewey</h3>
+                    <p style="color:var(--color-text-secondary);font-size:0.8rem;line-height:1.4;">Partage avec Dewey l'idée que l'école doit partir des besoins réels et préparer à la vie sociale démocratique.</p>
+                </div>
+                <div class="reveal" style="background:var(--color-glass-bg);border:1px solid var(--color-glass-border);border-radius:1rem;padding:1.3rem;text-align:center;backdrop-filter:blur(10px);">
+                    <div style="font-size:2rem;margin-bottom:0.5rem;">🧩</div>
+                    <h3 style="color:var(--color-accent-2);font-weight:700;font-size:0.9rem;margin-bottom:0.4rem;">Influence durable</h3>
+                    <p style="color:var(--color-text-secondary);font-size:0.8rem;line-height:1.4;">La méthode globale de lecture reste un débat vif en France. Ses centres d'intérêt influencent la pédagogie par projet actuelle.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: CONCLUSION -->
+    <div class="slide" data-slide="7">
+        <div class="gradient-mesh">
+            <div class="blob" style="width:500px;height:500px;top:-100px;right:-100px;background:var(--color-accent-1);opacity:0.16;"></div>
+            <div class="blob" style="width:350px;height:350px;bottom:-80px;left:-60px;background:var(--color-accent-2);opacity:0.12;"></div>
+            <div class="blob" style="width:250px;height:250px;top:45%;left:20%;background:var(--color-accent-3);opacity:0.10;"></div>
+        </div>
+        <canvas class="particle-canvas" style="position:absolute;inset:0;z-index:1;width:100%;height:100%;"></canvas>
+        <div class="content text-center">
+            <div style="font-size:80px;margin-bottom:1rem;animation:float 3s ease-in-out infinite;" class="reveal">🌊</div>
+            <h2 class="reveal" style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,4rem);font-weight:900;background:linear-gradient(135deg,#3ab8d8,#8de8f8,#f8c844);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1rem;">Pour approfondir</h2>
+            <p class="reveal" style="color:var(--color-text-secondary);max-width:650px;margin:0 auto 1.5rem;line-height:1.7;">Decroly a renversé la logique scolaire : l'enfant n'est plus un récipient à remplir mais un être vivant dont les besoins et la globalité de perception sont les points de départ de toute éducation.</p>
+            <div class="reveal" style="display:inline-flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
+                <span style="background:var(--color-glass-bg);border:1px solid var(--color-glass-border);border-radius:2rem;padding:0.5rem 1.2rem;font-size:0.85rem;color:var(--color-accent-1);">📖 Vers l'école rénovée (1921)</span>
+                <span style="background:var(--color-glass-bg);border:1px solid var(--color-glass-border);border-radius:2rem;padding:0.5rem 1.2rem;font-size:0.85rem;color:var(--color-accent-3);">📖 La fonction de globalisation (1929)</span>
+                <span style="background:var(--color-glass-bg);border:1px solid var(--color-glass-border);border-radius:2rem;padding:0.5rem 1.2rem;font-size:0.85rem;color:var(--color-accent-2);">🌐 fondationdecroly.be</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="nav-controls">
+    <button class="nav-btn" onclick="changeSlide(-1)">&#8249;</button>
+    <div class="slide-dots" id="dots"></div>
+    <button class="nav-btn" onclick="changeSlide(1)">&#8250;</button>
+    <span class="slide-counter" id="counter">1 / 7</span>
+</div>
+<script>
+    let current = 1;
+    const total = document.querySelectorAll('.slide').length;
+    const dotsContainer = document.getElementById('dots');
+    const counter = document.getElementById('counter');
+    for (let i = 1; i <= total; i++) { const dot = document.createElement('div'); dot.className = 'dot' + (i === 1 ? ' active' : ''); dot.onclick = () => goToSlide(i); dotsContainer.appendChild(dot); }
+    function goToSlide(n) {
+        const prev = document.querySelector('.slide.active');
+        const next = document.querySelector(`.slide[data-slide="${n}"]`);
+        if (prev) prev.classList.remove('active');
+        if (next) { next.classList.add('active'); animateSlide(next); }
+        current = n; updateNav();
+    }
+    function changeSlide(dir) { let next = current + dir; if (next < 1) next = total; if (next > total) next = 1; goToSlide(next); }
+    function updateNav() { document.querySelectorAll('.dot').forEach((d,i) => { d.classList.toggle('active', i+1 === current); }); counter.textContent = current + ' / ' + total; }
+    document.addEventListener('keydown', (e) => { if (e.key==='ArrowRight'||e.key===' '){e.preventDefault();changeSlide(1);} if(e.key==='ArrowLeft'){e.preventDefault();changeSlide(-1);} });
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+    document.addEventListener('touchend', (e) => { const diff = touchStartX - e.changedTouches[0].clientX; if(Math.abs(diff)>50) changeSlide(diff>0?1:-1); });
+    function animateSlide(slide) {
+        slide.querySelectorAll('.reveal').forEach((el, i) => {
+            el.style.transition = 'none'; el.style.opacity = '0'; el.style.transform = 'translateY(20px)';
+            el.offsetHeight;
+            const delay = i * 0.08;
+            el.style.transition = `opacity 0.35s ease ${delay}s, transform 0.35s ease ${delay}s`;
+            el.style.opacity = '1'; el.style.transform = 'translateY(0px)';
+        });
+        animateSlideEffects(slide);
+    }
+    function animateSlideEffects(slide) {
+        slide.querySelectorAll('[data-count]:not(.counted)').forEach(el => {
+            el.classList.add('counted');
+            const target = parseInt(el.dataset.count);
+            let cur = 0; const step = target / 40;
+            const timer = setInterval(() => { cur += step; if(cur>=target){cur=target;clearInterval(timer);} el.textContent = Math.round(cur).toLocaleString(); }, 30);
+        });
+    }
+    document.addEventListener('mousemove', (e) => {
+        const spotlight = document.querySelector('.mouse-spotlight');
+        if(spotlight) spotlight.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(58,184,216,0.05), transparent 40%)`;
+    });
+    window.initParticles = function(canvas, options) {
+        if(!canvas) return;
+        const ctx = canvas.getContext('2d');
+        canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight;
+        const interactive = options.interactive !== false;
+        const count = options.count || (interactive ? 55 : 18);
+        let mx=-1000, my=-1000;
+        const particles = Array.from({length:count}, () => ({
+            x:Math.random()*canvas.width, y:Math.random()*canvas.height,
+            vx:(Math.random()-0.5)*0.3, vy:(Math.random()-0.5)*0.3,
+            size:Math.random()*2.5+0.8, alpha:Math.random()*0.35+0.1
+        }));
+        if(interactive){ canvas.addEventListener('mousemove',(e)=>{const r=canvas.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;}); canvas.addEventListener('mouseleave',()=>{mx=-1000;my=-1000;}); }
+        (function animate() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            particles.forEach(p => {
+                if(interactive){const dx=p.x-mx,dy=p.y-my,dist=Math.sqrt(dx*dx+dy*dy);if(dist<120){const force=(120-dist)/120*2;p.vx+=(dx/dist)*force*0.1;p.vy+=(dy/dist)*force*0.1;}}
+                p.vx*=0.98;p.vy*=0.98;p.x+=p.vx;p.y+=p.vy;
+                if(p.x<0)p.x=canvas.width;if(p.x>canvas.width)p.x=0;if(p.y<0)p.y=canvas.height;if(p.y>canvas.height)p.y=0;
+                ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fillStyle=`rgba(58,184,216,${p.alpha})`;ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        })();
+    };
+    document.querySelectorAll('.particle-canvas').forEach(c => window.initParticles(c,{interactive:true,count:55}));
+    document.querySelectorAll('.particle-canvas-ambient').forEach(c => window.initParticles(c,{interactive:false,count:18}));
+    try { animateSlide(document.querySelector('.slide.active')); } catch(e) {}
+</script>
+</body>
+</html>
